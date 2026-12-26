@@ -2,11 +2,15 @@
 
 Free reading and display preferences for English and Hebrew websites. I built Nagish to give visitors useful controls without asking site owners to pay a monthly fee. You can host the widget yourself.
 
-[Try it in English](https://nagish-public.pages.dev/en/) · [התנסות בעברית](https://nagish-public.pages.dev/he/) · [Generate an embed](https://nagish-public.pages.dev/en/#generator) · [Installation guides](https://nagish-public.pages.dev/en/guides/)
+**[Open Nagish in your browser](https://nagish-public.pages.dev/en/#generator)** · [Try it in English](https://nagish-public.pages.dev/en/) · [התנסות בעברית](https://nagish-public.pages.dev/he/) · [Installation guides](https://nagish-public.pages.dev/en/guides/)
 
 ![Nagish open on its English homepage. The panel shows language, text size, readable font, spacing and reset controls.](docs/nagish.png)
 
-The hosted generator and this source release use the 0.5.9 widget. Site help, support links and legal copy can differ between deployments.
+The hosted generator and this source release use the 0.5.9 widget. The stable loader follows hosted releases. A versioned loader is also available for self-hosting.
+
+## Start here
+
+Choose a language and preview a reading preference in the [live generator](https://nagish-public.pages.dev/en/#generator). To follow the implementation, start with the [loader](src/loader.ts), the [widget](src/widget.ts) and the [preference store](src/preferences.ts). The [architecture](ARCHITECTURE.md) explains how these parts interact with a host page.
 
 ## Install on a test page
 
@@ -26,7 +30,7 @@ Installation and use are the responsibility of owners and users, subject to appl
 
 הכלי מספק העדפות תצוגה בחינם. ההתקנה והשימוש באחריות בעלי האתר והמשתמשים בכפוף לדין. אין כאן ייעוץ משפטי, אישור נגישות או הבטחה להתאמה לכל אתר או אדם, לעמידה בחוק או בתקן, או להגנה מפני תביעות. האחריות המשפטית אינה עוברת אוטומטית למפתח. על בעלי האתר לבדוק את ההתאמה, לתקן חסמים במקור ולהיעזר בבדיקה מקצועית לפי הצורך. אין כאן הגבלה של זכויות או חבות שהדין אינו מאפשר להגביל.
 
-## Build locally
+## How to run locally
 
 Use Node.js 22.18 or later and npm from the repository root.
 
@@ -40,7 +44,7 @@ Open [the local generator](http://127.0.0.1:4173/en/) or [a sample shop](http://
 
 ## Explore the project
 
-- [Architecture](ARCHITECTURE.md) traces an embed through the loader, panel, host styles and storage.
+- [Sample hosts](lab/) include a shop, a right-to-left page and a single-page app. [Widget tests](tests/widget.spec.ts) exercise the loader on these fixtures.
 - [Testing](TESTING.md) covers compatibility fixtures and explains how to reproduce the checks. [Limitations and next steps](KNOWN_ISSUES.md) describe what to test on your host.
 - [Contribution guide](CONTRIBUTING.md) and [security reporting](SECURITY.md) explain how to raise a problem.
 

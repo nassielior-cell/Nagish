@@ -1,6 +1,6 @@
 # Development and self-hosting
 
-Follow the [local build instructions](README.md#build-locally). The build replaces `dist`. It also writes test inputs to `.cache` and `fixtures/next/generated`. Keep those paths free of other files.
+Follow the [local build instructions](README.md#how-to-run-locally). The build replaces `dist`. It also writes test inputs to `.cache` and `fixtures/next/generated`. Keep those paths free of other files.
 
 ## Serve independently
 
