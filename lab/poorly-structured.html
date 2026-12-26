@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Deliberately problematic owner content</title>
+    <script defer src="/widget/loader.js" data-aw-default-language="en"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Owner-content limitations</h1>
+      <img id="missing-alt" src="/lab/illustration.svg" />
+      <img id="hash-alt" src="/lab/illustration.svg" alt="4d85e622100cf238ce819ef23634ce22" />
+      <img id="empty-alt" src="/lab/illustration.svg" alt="" />
+      <a id="labelled-link" href="#product" aria-label="Branch vase details"
+        ><img src="/lab/illustration.svg" alt=""
+      /></a>
+      <a id="duplicate-link" href="#product"
+        ><img src="/lab/illustration.svg" alt="Branch vase" /><span>Branch vase</span></a
+      >
+      <p id="muted" style="color: #bbb; background: #fff">Insufficient contrast example</p>
+      <a href="#product" style="color: #bbb">Low contrast link</a>
+      <button id="empty-button" type="button"></button><input id="unlabelled" />
+      <div id="fake-button" onclick="this.textContent = 'Clicked'">Pointer-only host control</div>
+      <section id="empty-policy"></section>
+      <div id="product"></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding-bottom: 240px;
+  color: #192b39;
+  background: white;
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+}
+header {
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 8px;
+  z-index: 20;
+}
+main {
+  padding: 16px;
+}
+section {
+  padding-block: 24px;
+}
+.long {
+  min-height: 1100px;
+}
+button,
+a {
+  font: inherit;
+}
+button {
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid #415669;
+  border-radius: 6px;
+  background: white;
+  color: #192b39;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #155dcc;
+  outline-offset: 2px;
+}
+.purchase,
+.bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 52px;
+  background: white;
+  border-top: 1px solid #415669;
+}
+.purchase {
+  bottom: 52px;
+}
+.bottom {
+  bottom: 0;
+}
+.chat {
+  position: fixed;
+  right: 12px;
+  bottom: 128px;
+}
+.help {
+  position: fixed;
+  right: 12px;
+  bottom: 192px;
+}
+dialog {
+  max-width: calc(100vw - 24px);
+  color: #192b39;
+  background: white;
+  border: 2px solid #415669;
+}
+dialog::backdrop {
+  background: #0008;
+}

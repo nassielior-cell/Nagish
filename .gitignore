@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.cache/
+fixtures/next/generated/
+.next/
+test-results/
+playwright-report/
+.env*
+*.log
+*.tsbuildinfo
+.wrangler/
+.DS_Store

@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+body {
+  font:
+    16px/1.7 Arial,
+    sans-serif;
+  padding: 24px;
+  color: #193b47;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: 25px;
+}
+h2 {
+  font-size: 19px;
+  margin-top: 28px;
+}

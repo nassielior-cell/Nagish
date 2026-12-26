@@ -1,0 +1,8 @@
+node_modules
+dist
+.cache
+fixtures/next/generated
+fixtures/next/.next
+test-results
+playwright-report
+package-lock.json

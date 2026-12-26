@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Independent ecommerce acceptance</title>
+    <link rel="stylesheet" href="/lab/ecommerce.css" />
+    <script defer src="/lab/ecommerce.js"></script>
+    <script
+      defer
+      src="/widget/loader.js"
+      data-aw-language="auto"
+      data-aw-default-language="en"
+      data-aw-position="left"
+      data-aw-statement-url="/lab/statement.html"
+    ></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="/lab/ecommerce.html">Independent studio</a>
+      <nav aria-label="Main">
+        <a href="#collection">Collection</a
+        ><button id="language" type="button">Change page language</button
+        ><button id="cart-open" type="button">Open cart</button>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1>Everyday objects</h1>
+      <section id="collection" aria-labelledby="collection-title">
+        <h2 id="collection-title">Collection</h2>
+        <label for="filter">Filter collection</label><input id="filter" type="search" />
+        <div class="grid" id="cards">
+          <article>
+            <a href="#product"
+              ><img src="/lab/illustration.svg" alt="Terracotta vase with a green branch" /><span
+                >Branch vase</span
+              ></a
+            ><button id="quick-open" type="button">Quick add Branch vase</button>
+          </article>
+        </div>
+      </section>
+      <section id="product" aria-labelledby="product-title">
+        <h2 id="product-title">Branch vase</h2>
+        <div class="grid">
+          <div>
+            <img
+              id="gallery"
+              src="/lab/illustration.svg"
+              alt="Terracotta vase with a green branch"
+            /><button id="gallery-next" type="button">Next product image</button>
+            <div id="background-media" role="img" aria-label="Outline illustration of a vase"></div>
+          </div>
+          <div>
+            <fieldset>
+              <legend>Finish</legend>
+              <label><input type="radio" name="finish" value="natural" checked />Natural</label
+              ><label><input type="radio" name="finish" value="glazed" />Glazed</label>
+            </fieldset>
+            <div role="radiogroup" aria-label="Color" id="colors">
+              <button
+                class="color"
+                role="radio"
+                aria-label="Rose"
+                aria-checked="true"
+                tabindex="0"
+                style="background-color: rgb(220, 130, 150)"
+              ></button
+              ><button
+                class="color"
+                role="radio"
+                aria-label="Ocean"
+                aria-checked="false"
+                tabindex="-1"
+                style="background-color: rgb(40, 110, 150)"
+              ></button>
+            </div>
+            <label for="size">Size</label
+            ><select id="size">
+              <option>Small</option>
+              <option>Large</option>
+            </select>
+            <button id="bundle-open" type="button" aria-expanded="false" aria-controls="bundle">
+              Choose bundle
+            </button>
+            <div id="bundle" hidden>
+              <label><input id="bundle-choice" type="checkbox" />Add matching tray</label>
+            </div>
+            <p id="price" role="status">Price: 40</p>
+            <button id="add" type="button">Add selected item</button>
+            <p id="items" role="status">Items: 0</p>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <form id="contact">
+          <label for="email">Email</label
+          ><input id="email" type="email" required autocomplete="email" /><button type="submit">
+            Send local example
+          </button>
+          <p id="form-result" role="status"></p>
+        </form>
+      </section>
+      <section aria-labelledby="news-title">
+        <h2 id="news-title">Updates</h2>
+        <button id="insert" type="button">Load another item</button>
+        <div id="dynamic"></div>
+      </section>
+    </main>
+    <footer>
+      <a href="/lab/statement.html">Accessibility statement</a>
+      <p>Local fixture. No purchases or transmitted forms.</p>
+    </footer>
+    <button id="chat" class="floating" type="button">Chat example</button>
+    <dialog id="quick" aria-labelledby="quick-title">
+      <h2 id="quick-title">Quick add</h2>
+      <button id="quick-add" type="button">Add quick item</button
+      ><button data-close type="button">Close quick add</button>
+    </dialog>
+    <dialog id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Cart</h2>
+      <p id="cart-count">Items: 0</p>
+      <a href="/lab/statement.html">Checkout handoff example</a
+      ><button data-close type="button">Close cart</button>
+    </dialog>
+    <dialog id="cookies" aria-labelledby="cookie-title">
+      <h2 id="cookie-title">Cookie preferences example</h2>
+      <label><input type="checkbox" />Optional example preference</label
+      ><button data-close type="button">Save local choice</button>
+    </dialog>
+    <button id="cookies-open" type="button">Cookie preferences</button>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Independent mobile controls</title>
+    <link rel="stylesheet" href="/lab/mobile-controls.css" />
+    <script defer src="/lab/mobile-controls.js"></script>
+    <script
+      defer
+      src="/widget/loader.js"
+      data-aw-language="auto"
+      data-aw-default-language="en"
+      data-aw-position="left"
+      data-aw-offset="120"
+    ></script>
+  </head>
+  <body id="top">
+    <header>
+      <button id="cart-open">Open cart</button><button id="cookie-open">Cookie choices</button>
+    </header>
+    <main>
+      <h1>Independent shop</h1>
+      <p>Host-owned sticky controls. Local interactions only.</p>
+      <section>
+        <h2>Product</h2>
+        <button id="add">Add item</button>
+        <p id="count" role="status">Items: 0</p>
+      </section>
+      <section class="long">
+        <h2>Details</h2>
+        <p>Normal scrolling remains available.</p>
+      </section>
+      <button id="dynamic-open">Show floating help</button><a href="#top" id="last">Back to top</a>
+    </main>
+    <aside class="purchase" aria-label="Purchase summary">
+      <span>Price: 40</span><button id="sticky-add">Add item from bar</button>
+    </aside>
+    <nav class="bottom" aria-label="Mobile navigation">
+      <button id="home">Home</button><button id="bottom-cart">Cart</button>
+    </nav>
+    <button class="chat" id="chat">Chat</button>
+    <dialog id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Cart</h2>
+      <p id="cart-count">Items: 0</p>
+      <button id="cart-close">Close cart</button>
+    </dialog>
+    <dialog id="cookies" aria-labelledby="cookie-title">
+      <h2 id="cookie-title">Cookie choices</h2>
+      <button id="cookie-close">Save choices</button>
+    </dialog>
+  </body>
+</html>

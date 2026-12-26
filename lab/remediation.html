@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Display preference host safety fixture</title>
+    <link rel="stylesheet" href="/lab/lab.css" />
+    <style>
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+      }
+      .fixed-cart {
+        position: fixed;
+        bottom: 16px;
+        right: 16px;
+        z-index: 4;
+      }
+      input {
+        max-width: 100%;
+        color: #203b46;
+        background: #fafafa;
+        border: 1px solid #526b72;
+        padding: 8px;
+      }
+      form {
+        margin: 24px 0;
+      }
+      .image-backed {
+        background: linear-gradient(#234, #456);
+        color: #fff;
+        padding: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <strong class="brand">Host safety</strong>
+      <nav aria-label="Host navigation">
+        <a href="#content">Content</a><button data-dropdown aria-expanded="false">Menu</button>
+      </nav>
+      <div data-menu hidden><a href="#form">Search</a></div>
+    </header>
+    <main id="content">
+      <h1>Objects for everyday use</h1>
+      <p data-text>Author-supplied text, links and controls remain usable.</p>
+      <a href="#form">Find a product</a>
+      <img
+        class="hero-image"
+        src="/lab/illustration.svg"
+        width="160"
+        height="160"
+        alt="Terracotta vase with a green branch"
+      />
+      <form id="form">
+        <label for="search">Search products</label><input id="search" name="query" /><button
+          type="submit"
+        >
+          Search
+        </button>
+        <p data-result role="status"></p>
+      </form>
+      <button data-modal>Open host dialog</button>
+      <dialog>
+        <h2>Host dialog</h2>
+        <p>Ordinary host modal content.</p>
+        <button data-close>Close host dialog</button>
+      </dialog>
+      <section class="image-backed">
+        <h2>Image-backed content stays unchanged in inversion</h2>
+        <p data-image-text>Keep existing text contrast over imagery.</p>
+      </section>
+      <iframe title="Embedded content" src="/lab/statement.html" width="250" height="100"></iframe>
+      <button data-add>Add dynamic content</button>
+      <section data-dynamic></section>
+      <div style="height: 1200px" aria-hidden="true"></div>
+      <h2>End of content</h2>
+    </main>
+    <button data-cart class="fixed-cart">Add to cart</button>
+    <p data-count class="status">Cart: 0</p>
+    <script defer src="/lab/host.js"></script>
+    <script>
+      document.querySelector('form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.querySelector('[data-result]').textContent =
+          'Found: ' + document.querySelector('#search').value;
+      });
+    </script>
+    <script
+      defer
+      src="/widget/loader.js"
+      data-aw-language="auto"
+      data-aw-default-language="en"
+      data-aw-position="left"
+    ></script>
+  </body>
+</html>

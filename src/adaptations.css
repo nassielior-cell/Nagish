@@ -1,0 +1,208 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* Every rule is scoped by a namespaced, opt-in document attribute. Shadow UI is excluded. */
+html[data-aw-preferences~='readable']
+  body
+  :where(*):not(
+    :where(
+      svg,
+      svg *,
+      pre,
+      code,
+      [data-aw-ignore],
+      [data-aw-ignore] *,
+      [data-aw-root],
+      [data-aw-root] *
+    )
+  ) {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+html[data-aw-preferences~='contrast'] body,
+html[data-aw-preferences~='contrast']
+  body
+  :where(*):not(
+    :where(
+      svg,
+      svg *,
+      img,
+      video,
+      canvas,
+      [data-aw-ignore],
+      [data-aw-ignore] *,
+      [data-aw-root],
+      [data-aw-root] *
+    )
+  ) {
+  color: #fff !important;
+  border-color: #e5e7eb !important;
+  outline-color: #e5e7eb !important;
+  text-shadow: none !important;
+}
+html[data-aw-preferences~='contrast'] body a:not(:where([data-aw-ignore], [data-aw-ignore] *)) {
+  color: #fde68a !important;
+}
+html[data-aw-preferences~='grayscale']
+  body
+  :where(img, video, canvas):not(:where([data-aw-ignore], [data-aw-ignore] *)) {
+  filter: grayscale(1) !important;
+}
+html[data-aw-preferences~='sepia']
+  body
+  :where(img, video, canvas):not(:where([data-aw-ignore], [data-aw-ignore] *)) {
+  filter: sepia(0.65) !important;
+}
+html[data-aw-preferences~='grayscale'][data-aw-preferences~='sepia']
+  body
+  :where(img, video, canvas):not(:where([data-aw-ignore], [data-aw-ignore] *)) {
+  filter: grayscale(1) sepia(0.65) !important;
+}
+html[data-aw-preferences~='links'] body a:not(:where([data-aw-ignore], [data-aw-ignore] *)) {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 0.2em !important;
+  outline: 2px solid currentColor !important;
+  outline-offset: 2px !important;
+}
+html[data-aw-preferences~='headings']
+  body
+  :where(h1, h2, h3, h4, h5, h6):not(:where([data-aw-ignore], [data-aw-ignore] *)) {
+  outline: 2px solid currentColor !important;
+  outline-offset: 4px !important;
+}
+html[data-aw-preferences~='focus']
+  body
+  :focus-visible:not(
+    :where([data-aw-ignore], [data-aw-ignore] *, [data-aw-root], [data-aw-root] *)
+  ) {
+  outline: 3px solid #2563eb !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px #fff !important;
+}
+html[data-aw-preferences~='motion']
+  body
+  :where(*, *::before, *::after):not(
+    :where([data-aw-ignore], [data-aw-ignore] *, [data-aw-root], [data-aw-root] *)
+  ) {
+  animation-play-state: paused !important;
+  transition-duration: 0s !important;
+  scroll-behavior: auto !important;
+}
+html[data-aw-preferences~='motion'] {
+  scroll-behavior: auto !important;
+}
+html[data-aw-preferences~='spacing']
+  body
+  :where(*):not(
+    :where(
+      svg,
+      svg *,
+      pre,
+      code,
+      [data-aw-ignore],
+      [data-aw-ignore] *,
+      [data-aw-root],
+      [data-aw-root] *
+    )
+  ) {
+  line-height: 1.65 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+@media (pointer: fine) {
+  html[data-aw-preferences~='cursor'] body,
+  html[data-aw-preferences~='cursor']
+    body
+    :where(*):not(:where([data-aw-ignore], [data-aw-ignore] *, [data-aw-root], [data-aw-root] *)) {
+    cursor:
+      url('./cursor.svg') 2 2,
+      auto !important;
+  }
+  html[data-aw-preferences~='blackCursor'] body,
+  html[data-aw-preferences~='blackCursor']
+    body
+    :where(*):not(:where([data-aw-ignore], [data-aw-ignore] *, [data-aw-root], [data-aw-root] *)) {
+    cursor:
+      url('./cursor-black.svg') 2 2,
+      auto !important;
+  }
+}
+html[data-aw-preferences~='blackYellow'] body,
+html[data-aw-preferences~='blackYellow']
+  body
+  :where(*):not(
+    :where(
+      svg,
+      svg *,
+      img,
+      video,
+      canvas,
+      iframe,
+      object,
+      embed,
+      [data-aw-ignore],
+      [data-aw-ignore] *,
+      [data-aw-root],
+      [data-aw-root] *
+    )
+  ) {
+  color: #ffeb3b !important;
+  border-color: #ffeb3b !important;
+  outline-color: #ffeb3b !important;
+  text-shadow: none !important;
+  accent-color: #ffeb3b !important;
+  color-scheme: dark;
+}
+html[data-aw-preferences~='contrast'] {
+  --aw-host-surface: #111827;
+}
+html[data-aw-preferences~='blackYellow'] {
+  --aw-host-surface: #000;
+}
+:is(html[data-aw-preferences~='contrast'], html[data-aw-preferences~='blackYellow'])
+  [data-aw-paint~='surface'],
+:is(html[data-aw-preferences~='contrast'], html[data-aw-preferences~='blackYellow'])
+  [data-aw-paint~='before-surface']::before,
+:is(html[data-aw-preferences~='contrast'], html[data-aw-preferences~='blackYellow'])
+  [data-aw-paint~='after-surface']::after {
+  background-color: var(--aw-host-surface) !important;
+}
+:is(html[data-aw-preferences~='contrast'], html[data-aw-preferences~='blackYellow'])
+  [data-aw-paint~='media'] {
+  background-color: var(--aw-media-backdrop) !important;
+  text-shadow:
+    -1px 0 #000,
+    1px 0 #000,
+    0 -1px #000,
+    0 1px #000,
+    0 0 3px #000 !important;
+}
+/* These markers identify gradient-only backgrounds. URL/image-set/mixed layers never match. */
+:is(html[data-aw-preferences~='contrast'], html[data-aw-preferences~='blackYellow'])
+  [data-aw-paint~='gradient'],
+:is(html[data-aw-preferences~='contrast'], html[data-aw-preferences~='blackYellow'])
+  [data-aw-paint~='before-gradient']::before,
+:is(html[data-aw-preferences~='contrast'], html[data-aw-preferences~='blackYellow'])
+  [data-aw-paint~='after-gradient']::after {
+  background-image: none !important;
+}
+html[data-aw-preferences~='blackYellow'] body a:not(:where([data-aw-ignore], [data-aw-ignore] *)) {
+  text-decoration: underline !important;
+}
+html[data-aw-preferences~='blackYellow']
+  body
+  :focus-visible:not(
+    :where([data-aw-ignore], [data-aw-ignore] *, [data-aw-root], [data-aw-root] *)
+  ) {
+  outline: 3px solid #00ffff !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px #000 !important;
+}
+/* A selected named radio keeps its color content; two edges retain selection on inverted surfaces. */
+html[data-aw-preferences~='invert']
+  body
+  [role='radio'][aria-label][aria-checked='true']:not(
+    :where([data-aw-ignore], [data-aw-ignore] *)
+  ) {
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 6px #000 !important;
+}

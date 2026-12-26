@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ecommerce theme fixture</title>
+    <link rel="stylesheet" href="/lab/lab.css" />
+  </head>
+  <body class="shopify">
+    <header class="site-header">
+      <strong class="brand">STILL / studio</strong>
+      <nav aria-label="Main navigation">
+        <a href="/lab/index.html">Laboratory</a><a href="#collection">Collection</a
+        ><a href="/lab/statement.html">Accessibility statement</a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <section>
+          <p class="eyebrow">Shopify-like product and cart DOM</p>
+          <h1>Beautiful objects.<br />A slower rhythm.</h1>
+          <p data-text>
+            Considered pieces for the small moments of everyday life. Find something that feels just
+            right for your space.
+          </p>
+          <button data-cart>Add to cart</button>
+          <p role="status" data-count class="status">Cart: 0</p>
+          <div class="ticker" aria-hidden="true"></div>
+        </section>
+        <img
+          class="hero-image"
+          src="/lab/illustration.svg"
+          alt="Terracotta vase with a green branch"
+        />
+      </div>
+
+      <section id="collection">
+        <h2>Made for everyday</h2>
+        <div class="cards" data-dynamic>
+          <article class="card">
+            <h2>Natural shapes</h2>
+            <p>Thoughtful materials, simple forms.</p>
+            <a href="#collection">Explore the collection</a>
+          </article>
+          <article class="card">
+            <h2>Quiet details</h2>
+            <p>Every piece has a little story.</p>
+            <a href="#collection">Read the story</a>
+          </article>
+          <article class="card">
+            <h2>Useful by design</h2>
+            <p>Made to be part of your day.</p>
+            <a href="#collection">See the details</a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="/lab/statement.html">Accessibility statement</a>
+      <p>Original local compatibility fixture. No actual purchases.</p>
+    </footer>
+    <script defer src="/lab/host.js"></script>
+    <script
+      defer
+      src="/widget/loader.js"
+      data-aw-language="auto"
+      data-aw-default-language="en"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Real host media paint preservation</title>
+    <link rel="stylesheet" href="/lab/lab.css" />
+    <style>
+      .media-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 24px;
+      }
+      .media-grid > div {
+        min-width: 0;
+      }
+      .visual {
+        width: 160px;
+        height: 160px;
+        background-color: #fff;
+      }
+      .picture {
+        background: #fff url('/lab/illustration.svg') center/cover no-repeat;
+      }
+      .gradient {
+        background-image: linear-gradient(45deg, #fff, #eee);
+      }
+      .mixed {
+        background-image:
+          linear-gradient(0deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08)),
+          url('/lab/illustration.svg');
+        background-size: cover;
+      }
+      .pseudo {
+        position: relative;
+      }
+      .pseudo::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url('/lab/illustration.svg') center/cover;
+      }
+      .cover {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .cover img {
+        visibility: hidden;
+      }
+      .overlay p {
+        margin: 0;
+        font-size: 16px;
+        color: #111;
+      }
+      .direct {
+        color: #111;
+      }
+      #cart {
+        position: relative;
+        z-index: 0;
+      }
+      #cart::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: #f8f5eb;
+        border-radius: 6px;
+      }
+      .card-face {
+        position: relative;
+      }
+      .card-layer {
+        position: absolute;
+        inset: 0;
+      }
+      .card-hidden {
+        display: none;
+      }
+      .card-caption {
+        font-size: 16px;
+      }
+      .choice-label {
+        display: inline-block;
+        width: 57px;
+        height: 57px;
+        padding: 2px;
+        border: 1px solid #111;
+      }
+      .choice-label .swatch {
+        display: block;
+        width: 51px;
+        height: 51px;
+        background: #f3b6c4;
+      }
+      .choice-label input,
+      .choice-label .hidden-choice-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Media preservation host</h1>
+      <div class="media-grid">
+        <div>
+          <h2>Native image</h2>
+          <div class="visual">
+            <img
+              id="native"
+              src="/lab/media-outline.svg"
+              alt="Black geometric product silhouette"
+              width="160"
+              height="160"
+            />
+          </div>
+        </div>
+        <div>
+          <h2>CSS image</h2>
+          <div id="css-image" class="visual picture"></div>
+        </div>
+        <div>
+          <h2>Gradient</h2>
+          <div id="gradient" class="visual gradient">Gradient text</div>
+        </div>
+        <div>
+          <h2>Text on image</h2>
+          <div id="text-image" class="visual picture overlay">
+            <div class="cover"><p id="image-label">Readable product label</p></div>
+          </div>
+        </div>
+        <div>
+          <h2>Pseudo image and covering wrapper</h2>
+          <div id="pseudo-image" class="visual pseudo">
+            <a class="cover" href="#form"
+              ><img
+                src="/lab/illustration.svg"
+                alt="Same image drawn by CSS"
+                width="160"
+                height="160"
+            /></a>
+          </div>
+        </div>
+        <div>
+          <h2>Mixed gradient and URL layers</h2>
+          <div id="mixed-image" class="visual mixed"></div>
+        </div>
+        <div>
+          <h2>Direct text on image</h2>
+          <div id="direct-text" class="visual picture direct">Direct label</div>
+        </div>
+        <div>
+          <h2>Positioned card image and sibling overlay</h2>
+          <div id="card-image" class="visual card-face">
+            <div class="card-layer">
+              <div class="card-layer">
+                <img src="/lab/illustration.svg" width="160" height="160" alt="Product image" />
+              </div>
+            </div>
+            <div id="card-cover" class="cover">
+              <div class="card-hidden"><a href="#form">Hidden duplicate heading</a></div>
+              <span class="card-caption">Product label</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <form id="form">
+        <label for="query">Search</label><input id="query" /><button>Submit</button
+        ><output id="result"></output>
+      </form>
+      <button id="cart">Add to cart</button><output id="count">0</output>
+      <fieldset>
+        <legend>Product color</legend>
+        <label class="choice-label" for="pink-choice">
+          <input id="pink-choice" type="radio" name="product-color" aria-label="Pink" />
+          <span id="pink-swatch" class="swatch"><span class="hidden-choice-name">Pink</span></span>
+        </label>
+      </fieldset>
+      <div id="dynamic"></div>
+    </main>
+    <script>
+      document.querySelector('#form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.querySelector('#result').textContent = document.querySelector('#query').value;
+      });
+      document.querySelector('#cart').addEventListener('click', () => {
+        document.querySelector('#count').textContent = String(
+          Number(document.querySelector('#count').textContent) + 1,
+        );
+      });
+    </script>
+    <script defer src="/widget/loader.js" data-aw-language="en" data-aw-position="left"></script>
+  </body>
+</html>
